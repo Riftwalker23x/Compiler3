@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="An unofficial student computing community at NUCES Islamabad. Join us to collaborate on projects, build game engines with C++, and tackle complex software projects together.">
+    <title>The Compiler Society</title>
+    <link rel="stylesheet" href="Home.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="icon" type="image/png" href="./Assets/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="./Assets/favicon.svg">
+    <link rel="shortcut icon" href="./Assets/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="./Assets/apple-touch-icon.png">
+    <link rel="manifest" href="./Assets/site.webmanifest">
+</head>
+
+<body>
+    <canvas class="cosmos-canvas" id="cosmosCanvas" aria-hidden="true"></canvas>
+    <div class="cosmos-film" aria-hidden="true">
+        <span class="nebula nebula-one"></span>
+        <span class="nebula nebula-two"></span>
+        <span class="nebula nebula-three"></span>
+        <span class="orbit-glow orbit-glow-one"></span>
+        <span class="orbit-glow orbit-glow-two"></span>
+    </div>
+    <div class="jump-tunnel" aria-hidden="true"></div>
+    <div class="cosmos-hud" aria-hidden="true">
+        <span id="sectorKicker">Sector 01</span>
+        <strong id="sectorName">Compiler Core</strong>
+    </div>
+
+    <div class="scroll-track" aria-hidden="true">
+        <div class="scroll-progress" id="scrollProgress"></div>
+    </div>
+
+    <header class="nav-header" id="navHeader">
+        <nav class="nav-container" aria-label="Primary navigation">
+            <a href="#home" class="nav-logo" aria-label="Compiler Society home">
+                <img src="./Assets/logo.png" alt="Compiler Society">
+            </a>
+
+            <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="navMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#founders">Leadership</a></li>
+                <li><a href="#members">Members</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#getInvolved">Join</a></li>
+                <li>
+                    <button id="motionToggle" class="icon-button" type="button" aria-label="Pause animations"
+                        title="Pause animations">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="6" y="4" width="4" height="16"></rect>
+                            <rect x="14" y="4" width="4" height="16"></rect>
+                        </svg>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero section-shell" id="home" data-sector="Compiler Core">
+            <div class="hero-copy reveal">
+                <p class="eyebrow">
+                    <span></span>
+                    Student Computing Community / NUCES Islamabad
+                </p>
+                <h1>The Compiler Society</h1>
+                <p class="hero-lede">Compiling wild ideas into reality, one broken line of code at a time. We are an
+                    unofficial crew of developers, tinkerers, and tech enthusiasts here to actually build stuff.</p>
+
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#getInvolved">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                        Join the orbit
+                    </a>
+                    <a class="button button-ghost" href="#projects">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2v20"></path>
+                            <path d="m17 5-5-3-5 3"></path>
+                            <path d="m17 19-5 3-5-3"></path>
+                            <path d="M2 12h20"></path>
+                        </svg>
+                        View projects
+                    </a>
+                </div>
+
+                <div class="hero-socials" aria-label="Social links">
+                    <a href="https://instagram.com/compilersociety" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://instagram.com/compilersociety" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://chat.whatsapp.com/FXt2Yu3Pqtm5TgumPOXD9Z" target="_blank"
+                        rel="noopener">WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="hero-orbit reveal" aria-hidden="true">
+                <div class="portal">
+                    <span class="portal-ring ring-one"></span>
+                    <span class="portal-ring ring-two"></span>
+                    <span class="portal-ring ring-three"></span>
+                    <img src="./Assets/logo.png" alt="">
+                    <span class="satellite satellite-one">C++</span>
+                    <span class="satellite satellite-two">Engine</span>
+                    <span class="satellite satellite-three">Build</span>
+                </div>
+            </div>
+
+            <div class="hero-metrics reveal">
+                <article>
+                    <strong>05</strong>
+                    <span>founders</span>
+                </article>
+                <article>
+                    <strong>10</strong>
+                    <span>members</span>
+                </article>
+                <article>
+                    <strong>01</strong>
+                    <span>live project</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="intro-section section-shell" data-sector="Idea Nebula">
+            <div class="intro-card reveal">
+                <p>Forget the stiff networking events. Compiler Society is a practical computing crew for projects,
+                    game engines, software experiments, and late-night fixes that finally compile.</p>
+            </div>
+        </section>
+
+        <section class="leadership-section section-shell" id="founders" data-sector="Founder Cluster">
+            <div class="section-heading reveal">
+                <p class="eyebrow"><span></span>Leadership</p>
+                <h2>The Founders</h2>
+                <p>Five people who made it happen and keep the ship moving.</p>
+            </div>
+
+            <div class="founder-grid">
+                <article class="founder-card reveal tilt-card">
+                    <img src="./Assets/wajeeh.jpg" alt="Wajeeh Imran" loading="lazy">
+                    <div>
+                        <p class="founder-index">01 / 05</p>
+                        <h3>Wajeeh Imran</h3>
+                        <span>President</span>
+                        <p>Provides overall leadership and direction, ensuring all teams work toward shared goals.</p>
+                        <a href="mailto:i250632@isb.nu.edu.pk">i250632@isb.nu.edu.pk</a>
+                    </div>
+                </article>
+
+                <article class="founder-card reveal tilt-card">
+                    <img src="./Assets/hammad.jpg" alt="Hammad Rehan" loading="lazy">
+                    <div>
+                        <p class="founder-index">02 / 05</p>
+                        <h3>Hammad Rehan</h3>
+                        <span>Technical Head</span>
+                        <p>Leads the technical team, ensuring high-quality execution of all projects and tasks.</p>
+                        <a href="mailto:i250816@isb.nu.edu.pk">i250816@isb.nu.edu.pk</a>
+                    </div>
+                </article>
+
+                <article class="founder-card reveal tilt-card">
+                    <img src="./Assets/fahad.jpg" alt="Syed Fahad" loading="lazy">
+                    <div>
+                        <p class="founder-index">03 / 05</p>
+                        <h3>Syed Fahad</h3>
+                        <span>Head of Projects</span>
+                        <p>Manages project planning and execution, ensuring timely delivery and effective team
+                            collaboration.</p>
+                        <a href="mailto:i250984@isb.nu.edu.pk">i250984@isb.nu.edu.pk</a>
+                    </div>
+                </article>
+
+                <article class="founder-card reveal tilt-card">
+                    <img src="./Assets/ali.jpg" alt="Ali Raza" loading="lazy">
+                    <div>
+                        <p class="founder-index">04 / 05</p>
+                        <h3>Ali Raza</h3>
+                        <span>Vice President</span>
+                        <p>Supports the President in decision-making and operations while coordinating between
+                            departments.</p>
+                        <a href="mailto:i250656@isb.nu.edu.pk">i250656@isb.nu.edu.pk</a>
+                    </div>
+                </article>
+
+                <article class="founder-card reveal tilt-card">
+                    <img src="./Assets/talha.jpg" alt="Talha Khusro" loading="lazy">
+                    <div>
+                        <p class="founder-index">05 / 05</p>
+                        <h3>Talha Khusro</h3>
+                        <span>Chairman</span>
+                        <p>Guides the organization with vision and governance, overseeing all major decisions.</p>
+                        <a href="mailto:i250977@isb.nu.edu.pk">i250977@isb.nu.edu.pk</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="members-section section-shell" id="members" data-sector="Member Constellation">
+            <div class="section-heading reveal">
+                <p class="eyebrow"><span></span>Team</p>
+                <h2>Members</h2>
+                <p>The people in the constellation.</p>
+            </div>
+
+            <div class="member-orbit">
+                <article class="member-card reveal">
+                    <img src="./Assets/affan.jpeg" alt="Affan Ahmed" loading="lazy">
+                    <h3>Affan Ahmed</h3>
+                    <a href="mailto:i252526@isb.nu.edu.pk">i252526@isb.nu.edu.pk</a>
+                </article>
+                <article class="member-card reveal">
+                    <img src="./Assets/arham.jpeg" alt="Arham Shahid" loading="lazy">
+                    <h3>Arham Shahid</h3>
+                    <a href="mailto:i250605@isb.nu.edu.pk">i250605@isb.nu.edu.pk</a>
+                </article>
+                <article class="member-card reveal">
+                    <img src="./Assets/zaheen.jpeg" alt="Zaheen Masood" loading="lazy">
+                    <h3>Zaheen Masood</h3>
+                    <a href="mailto:i250649@isb.nu.edu.pk">i250649@isb.nu.edu.pk</a>
+                </article>
+                <article class="member-card reveal">
+                    <img src="./Assets/sher.jpeg" alt="Sher Ali" loading="lazy">
+                    <h3>Sher Ali</h3>
+                    <a href="mailto:i250885@isb.nu.edu.pk">i250885@isb.nu.edu.pk</a>
+                </article>
+                <article class="member-card reveal">
+                    <img src="./Assets/zaryaab.jpeg" alt="Zaryab" loading="lazy">
+                    <h3>Zaryab</h3>
+                    <a href="mailto:i250553@isb.nu.edu.pk">i250553@isb.nu.edu.pk</a>
+                </article>
+                <article class="member-card reveal">
+                    <img src="./Assets/aoun.jpeg" alt="Aoun Abbas" loading="lazy">
+                    <h3>Aoun Abbas</h3>
+                    <a href="mailto:i250701@isb.nu.edu.pk">i250701@isb.nu.edu.pk</a>
+                </article>
+                <article class="member-card reveal">
+                    <img src="./Assets/abdullah.jpeg" alt="Abdullah Khalid" loading="lazy">
+                    <h3>Abdullah Khalid</h3>
+                    <a href="mailto:i250844@isb.nu.edu.pk">i250844@isb.nu.edu.pk</a>
+                </article>
+                <article class="member-card reveal">
+                    <img src="./Assets/khubaib.jpeg" alt="Khubaib Tahir" loading="lazy">
+                    <h3>Khubaib Tahir</h3>
+                    <a href="mailto:i250975@isb.nu.edu.pk">i250975@isb.nu.edu.pk</a>
+                </article>
+                <article class="member-card reveal">
+                    <img src="./Assets/ismail.jpeg" alt="Muhammad Ismail" loading="lazy">
+                    <h3>Muhammad Ismail</h3>
+                    <a href="mailto:i250579@isb.nu.edu.pk">i250579@isb.nu.edu.pk</a>
+                </article>
+                <article class="member-card reveal">
+                    <img src="./Assets/fasih.jpeg" alt="Muhammad Fasih" loading="lazy">
+                    <h3>Muhammad Fasih</h3>
+                    <a href="mailto:i250992@isb.nu.edu.pk">i250992@isb.nu.edu.pk</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="projects-section section-shell" id="projects" data-sector="Project Planet">
+            <div class="section-heading reveal">
+                <p class="eyebrow"><span></span>Projects</p>
+                <h2>What We Build</h2>
+                <p>Real projects, real code, real fun.</p>
+            </div>
+
+            <article class="project-card reveal tilt-card" id="project-compiler-craft">
+                <div class="project-media">
+                    <img src="./Assets/compiler-craft.png" alt="Compiler Craft Minecraft Server" loading="lazy">
+                </div>
+                <div class="project-body">
+                    <p class="live-pill"><span></span>Live</p>
+                    <h3>Compiler Craft</h3>
+                    <p>Our custom Minecraft server, built, configured, and maintained by society members. Jump in and
+                        play.</p>
+                    <div class="project-links">
+                        <a class="button button-primary" href="https://compilercraft.vercel.app/" target="_blank"
+                            rel="noopener">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M2 12h20"></path>
+                                <path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"></path>
+                            </svg>
+                            Website
+                        </a>
+                        <a class="button button-ghost" href="https://discord.gg/kxKfNJPd" target="_blank"
+                            rel="noopener">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M8 12h.01"></path>
+                                <path d="M16 12h.01"></path>
+                                <path d="M7.5 7.2c3-1.1 6-1.1 9 0"></path>
+                                <path d="M5.5 16.5c4.3 1.8 8.7 1.8 13 0"></path>
+                                <path d="M7 4.5c-2 3-2.8 6.7-2.2 11.2 1.4 1 2.8 1.7 4.2 2.2"></path>
+                                <path d="M17 4.5c2 3 2.8 6.7 2.2 11.2-1.4 1-2.8 1.7-4.2 2.2"></path>
+                            </svg>
+                            Discord
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="join-section section-shell" id="getInvolved" data-sector="Launch Gate">
+            <div class="join-copy reveal">
+                <p class="eyebrow"><span></span>Join</p>
+                <h2>Come build with us.</h2>
+                <p>We would love to have you in our organization. Fill out the form and we will be in touch.</p>
+            </div>
+
+            <form class="join-form reveal" id="joinForm" novalidate>
+                <label>
+                    <span>Name</span>
+                    <input type="text" id="nameInput" placeholder="Syed Fahad" autocomplete="name">
+                </label>
+                <label>
+                    <span>Email</span>
+                    <input type="email" id="emailInput" placeholder="fahad@mail.com" autocomplete="email">
+                </label>
+                <label>
+                    <span>Message</span>
+                    <textarea id="messageInput" placeholder="Tell us what you would like to build..." rows="5"></textarea>
+                </label>
+                <button class="button button-primary" type="submit">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m22 2-7 20-4-9-9-4Z"></path>
+                        <path d="M22 2 11 13"></path>
+                    </svg>
+                    Submit application
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <img src="./Assets/logo.png" alt="Compiler Society">
+            <p>Copyright 2026 The Compiler Society. An unofficial student computing community.</p>
+            <div>
+                <a href="https://instagram.com/compilersociety" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://chat.whatsapp.com/FXt2Yu3Pqtm5TgumPOXD9Z" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
